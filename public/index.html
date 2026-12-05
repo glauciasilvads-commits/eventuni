@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventUni</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>EventUni</h1>
+        <p>Gerenciamento de Eventos Acadêmicos</p>
+    </header>
+
+    <main>
+        <p id="mensagem" role="status"></p>
+
+        <section>
+            <h2>Cadastrar evento</h2>
+
+            <form id="formEvento">
+                <input type="hidden" id="eventoId">
+
+                <label for="titulo">Título do evento</label>
+                <input id="titulo" required minlength="3">
+
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao" required></textarea>
+
+                <label for="data">Data</label>
+                <input type="date" id="data" required>
+
+                <label for="local">Local</label>
+                <input id="local" required>
+
+                <label for="vagas">Quantidade de vagas</label>
+                <input type="number" id="vagas" min="1" step="1" required>
+
+                <button type="submit">Salvar evento</button>
+                <button type="reset">Limpar</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Eventos disponíveis</h2>
+            <div id="listaEventos"></div>
+        </section>
+
+        <section id="areaInscricao" hidden>
+            <h2 id="tituloInscricao">Inscrições</h2>
+
+            <form id="formInscricao">
+                <label for="nome">Nome do participante</label>
+                <input id="nome" required>
+
+                <label for="email">E-mail</label>
+                <input type="email" id="email" required>
+
+                <button type="submit">Inscrever</button>
+            </form>
+
+            <h3>Participantes inscritos</h3>
+            <div id="listaInscritos"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>EventUni 2026 | Programação Web</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
